@@ -2,9 +2,11 @@
 
 **English** | [Italiano](README.it.md)
 
+<img src="docs/img/book-cover.jpg" width="180" align="right" alt="Cover of the ebook Learn C Games Programming for Beginners by David Bolton">
+
 Source code and resources of the ebook [Learn C Games Programming for Beginners](https://www.amazon.co.uk/Learn-C-Games-Programming-Beginners-ebook/dp/B07MZG5H29/ref=sr_1_3?s=digital-text&ie=UTF8&qid=1548195742&sr=1-3&keywords=learn+c+programming) by David H. Bolton, which teaches C by building an Asteroids-style game with SDL2, step by step.
 
-The code is by David H. Bolton, under the MIT license (file `LICENSE`); this repository is a copy of [David-H-Bolton/LearnC](https://github.com/David-H-Bolton/LearnC).
+The code is by David H. Bolton, under the MIT license (file `LICENSE`); this repository is a copy of [David-H-Bolton/LearnC](https://github.com/David-H-Bolton/LearnC). The cover is a small reproduction, shown only to identify the ebook; it belongs to its author.
 
 ![The game grows one chapter at a time (labels in Italian)](docs/img/capitoli.png)
 
