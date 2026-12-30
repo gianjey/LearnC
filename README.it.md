@@ -8,6 +8,25 @@ Il codice è di David H. Bolton, con licenza MIT (file `LICENSE`); questo reposi
 
 ![Il gioco cresce un capitolo alla volta](docs/img/capitoli.png)
 
+## Il gioco in esecuzione
+
+Schermate riprese il 30 dicembre 2026 dalle finestre dei programmi compilati dagli archivi (vedi [Prove](#prove)).
+
+<table>
+<tr>
+<td align="center"><img src="docs/img/ch48-high-scores.jpg" width="400" alt="Classifica dei punteggi in rosso su un cielo stellato, con la riga Press space to start"><br>Capitolo 48: la classifica dei punteggi mostrata all'avvio</td>
+<td align="center"><img src="docs/img/ch48-gameplay.jpg" width="400" alt="L'astronave del giocatore in mezzo a piccoli asteroidi, con una nave aliena in alto a destra"><br>Capitolo 48: l'astronave tra gli asteroidi e una nave aliena</td>
+</tr>
+<tr>
+<td align="center"><img src="docs/img/ch48-explosion.jpg" width="400" alt="L'astronave del giocatore, asteroidi e un'esplosione"><br>Capitolo 48: un'esplosione</td>
+<td align="center"><img src="docs/img/ch48-debug-view.jpg" width="400" alt="Astronave, nave aliena e asteroidi incorniciati da riquadri rossi con coordinate e velocità"><br>Capitolo 48: vista di debug (tasto Tab)</td>
+</tr>
+<tr>
+<td align="center"><img src="docs/img/ch36-asteroids.jpg" width="400" alt="L'astronave del giocatore tra asteroidi di varie misure, con le tre vite e il punteggio in basso a sinistra"><br>Capitolo 36: asteroidi, vite e punteggio</td>
+<td align="center"><img src="docs/img/ch27-random-rectangles.png" width="400" alt="Finestra riempita di rettangoli colorati"><br>Capitolo 27: rettangoli casuali</td>
+</tr>
+</table>
+
 ## Cosa contiene
 
 Tutto il materiale è in archivi zip.
@@ -81,4 +100,9 @@ Il 29 dicembre 2026 gli archivi sono stati estratti in una cartella temporanea e
 - `asteroids_ch29` non si compila: il suo progetto elenca solo `hr_time.c`, quindi al collegamento manca `main`. I suoi quattro sorgenti si compilano a mano, ma non si collegano tra loro, perché `asteroids3.c` e `lib.c` definiscono entrambi `errorCount`, `Random`, `LogError` e `LogError2`.
 - Il progetto in `Examples.zip` compila solo `decnot.c`. I 26 sorgenti di esempio sono stati compilati anche uno per uno con lo stesso compilatore: 24 si compilano; `HelloWorld.c` no (il `\n` è scritto fuori dalla stringa) e nemmeno `scope.c` (usa variabili fuori dal loro ambito).
 
-Niente è stato eseguito: né i programmi compilati quel giorno né gli eseguibili già compilati contenuti negli archivi. La tabella dei capitoli è ricavata dal confronto delle funzioni presenti nei sorgenti di ciascun archivio; i comandi vengono dalle definizioni dei tasti in `asteroids.c` del capitolo 48.
+Il 30 dicembre 2026 quattro dei programmi compilati il giorno prima sono stati avviati (capitoli 27, 30, 36 e 48), ciascuno dalla cartella del suo progetto estratto, e le schermate qui sopra sono state riprese dalle loro finestre.
+
+- I capitoli 27, 30 e 36 partono con le DLL presenti nella cartella `Debug` del loro archivio. Il capitolo 27 riempie la finestra di rettangoli casuali; i capitoli 30 e 36 mostrano l'astronave sul cielo stellato, e il tasto A aggiunge asteroidi.
+- Il programma del capitolo 48 compilato il 29 dicembre non parte con le DLL del suo archivio (errore 0xC0000139, punto di ingresso non trovato), perché è stato collegato con le versioni più recenti SDL2 2.28.5 e SDL2_mixer 2.6.3; parte dopo aver sostituito `SDL2.dll` e `SDL2_mixer.dll` con le DLL x86 di quelle versioni. Mostra la classifica dei punteggi, la barra spaziatrice avvia la partita, asteroidi e navi aliene si muovono, le esplosioni vengono disegnate e Tab attiva la vista di debug.
+
+L'audio non è stato verificato (SDL è stato avviato con il driver audio fittizio). Gli altri programmi compilati e gli eseguibili già compilati contenuti negli archivi non sono stati eseguiti. La tabella dei capitoli è ricavata dal confronto delle funzioni presenti nei sorgenti di ciascun archivio; i comandi vengono dalle definizioni dei tasti in `asteroids.c` del capitolo 48.

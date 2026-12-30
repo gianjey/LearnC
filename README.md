@@ -8,6 +8,25 @@ The code is by David H. Bolton, under the MIT license (file `LICENSE`); this rep
 
 ![The game grows one chapter at a time (labels in Italian)](docs/img/capitoli.png)
 
+## The game running
+
+Screenshots taken on 30 December 2026 from the windows of the programs built from the archives (see [Verification](#verification)).
+
+<table>
+<tr>
+<td align="center"><img src="docs/img/ch48-high-scores.jpg" width="400" alt="High score table in red on a starfield, with the line Press space to start"><br>Chapter 48: the high score table shown at the start</td>
+<td align="center"><img src="docs/img/ch48-gameplay.jpg" width="400" alt="The player ship in the middle of small asteroids, with an alien ship at the top right"><br>Chapter 48: the ship among the asteroids and an alien ship</td>
+</tr>
+<tr>
+<td align="center"><img src="docs/img/ch48-explosion.jpg" width="400" alt="The player ship, asteroids and an explosion"><br>Chapter 48: an explosion</td>
+<td align="center"><img src="docs/img/ch48-debug-view.jpg" width="400" alt="Ship, alien ship and asteroids framed by red boxes with coordinates and speeds"><br>Chapter 48: debug view (Tab key)</td>
+</tr>
+<tr>
+<td align="center"><img src="docs/img/ch36-asteroids.jpg" width="400" alt="The player ship among asteroids of several sizes, with the three lives and the score at the bottom left"><br>Chapter 36: asteroids, lives and score</td>
+<td align="center"><img src="docs/img/ch27-random-rectangles.png" width="400" alt="Window filled with coloured rectangles"><br>Chapter 27: random rectangles</td>
+</tr>
+</table>
+
 ## What it contains
 
 All the material is in zip archives.
@@ -81,4 +100,9 @@ On 29 December 2026 the archives were extracted into a temporary folder and thei
 - `asteroids_ch29` does not build: its project lists only `hr_time.c`, so the link step finds no `main`. Its four sources compile by hand, but they do not link together, because `asteroids3.c` and `lib.c` both define `errorCount`, `Random`, `LogError` and `LogError2`.
 - The project in `Examples.zip` compiles only `decnot.c`. The 26 example sources were also compiled one by one with the same compiler: 24 compile; `HelloWorld.c` does not (the `\n` is written outside the string) and neither does `scope.c` (it uses variables outside their scope).
 
-Nothing was run: neither the programs built on that day nor the already compiled executables in the archives. The chapter table comes from comparing the functions present in the sources of each archive; the controls come from the key definitions in `asteroids.c` of chapter 48.
+On 30 December 2026 four of the programs built the day before were started (chapters 27, 30, 36 and 48), each from its extracted project folder, and the screenshots above were taken from their windows.
+
+- Chapters 27, 30 and 36 start with the DLLs found in the `Debug` folder of their archive. Chapter 27 fills the window with random rectangles; chapters 30 and 36 show the ship on the starfield, and the A key adds asteroids.
+- The program of chapter 48 built on 29 December does not start with the DLLs of its archive (error 0xC0000139, entry point not found), because it was linked against the newer SDL2 2.28.5 and SDL2_mixer 2.6.3; it starts once `SDL2.dll` and `SDL2_mixer.dll` are replaced by the x86 DLLs of those versions. It shows the high score table, the space bar starts the game, asteroids and alien ships move, explosions are drawn and Tab switches the debug view on.
+
+The sound was not checked (SDL was run with its dummy audio driver). The other built programs and the already compiled executables in the archives were not run. The chapter table comes from comparing the functions present in the sources of each archive; the controls come from the key definitions in `asteroids.c` of chapter 48.
